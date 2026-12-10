@@ -1,16 +1,23 @@
-// Reproduces plurimath-rs#65: parses every KaTeX screenshotter source
-// (tests/katex_sources.json, extracted from ss_data.yaml per
-// logifos-corpus's reference.rs extraction) and reports the outcome of
-// each, so the grammar gaps have one classified list to fix against.
+// Acceptance for plurimath-rs#65: the KaTeX screenshotter corpus through
+// the shared PARG artifact. The Ruby SSOT (latexmath at the commit pinned
+// in UPSTREAM.json) parses 86 of the 128 sources; this test asserts the
+// same parity here — the engine must not fall behind the SSOT, and no
+// source may crash the parser (a refusal is always a ParseError).
+//
+// The report (every outcome, with the offset context of each refusal) is
+// written to /tmp/katex-classification.json for the failing-source
+// triage; run with --nocapture to see the summary counts.
 
 use std::collections::BTreeMap;
 
+fn katex_sources() -> BTreeMap<String, String> {
+    serde_json::from_str(include_str!("katex_sources.json"))
+        .expect("katex_sources.json is valid JSON")
+}
+
 #[test]
-fn classifies_the_katex_screenshotter_sources() {
-    let sources: BTreeMap<String, String> = serde_json::from_str(
-        include_str!("katex_sources.json"),
-    )
-    .expect("katex_sources.json is valid JSON");
+fn keeps_ssot_parity_on_the_katex_screenshotter_corpus() {
+    let sources = katex_sources();
     let parser = latexmath::Parser::new().expect("parser builds");
     let mut converted = Vec::new();
     let mut parse_errors = Vec::new();
@@ -21,10 +28,22 @@ fn classifies_the_katex_screenshotter_sources() {
             Ok(_) => converted.push(name.clone()),
             Err(error) => {
                 let text = error.to_string();
+                let offender: Option<String> = {
+                    let re = regex::Regex::new(r"offset (\d+)").unwrap();
+                    re.captures(&text).map(|c| {
+                        let at: usize = c[1].parse().unwrap_or(0);
+                        let start = at.saturating_sub(2);
+                        source.chars().skip(start).take(16).collect::<String>()
+                    })
+                };
+                let line = text.lines().next().unwrap_or("").to_string();
                 if text.contains("INCOMPLETE_TEXT_TRANSLATION") {
-                    other.push((name.clone(), text.lines().next().unwrap_or("").to_string()));
+                    other.push((name.clone(), line));
                 } else {
-                    parse_errors.push((name.clone(), text.lines().next().unwrap_or("").to_string()));
+                    parse_errors.push((
+                        name.clone(),
+                        format!("{} [at: {}]", line, offender.unwrap_or_default()),
+                    ));
                 }
             }
         }
@@ -36,8 +55,21 @@ fn classifies_the_katex_screenshotter_sources() {
         "other": other,
     });
     std::fs::write("/tmp/katex-classification.json", report.to_string()).unwrap();
+
     println!("converted: {}", converted.len());
-    println!("PARSE_ERROR: {} -> {:#?}", parse_errors.len(), parse_errors);
-    println!("other refusals: {} -> {:#?}", other.len(), other);
-    // Report-only for now; the fix slices turn these into assertions.
+    println!("PARSE_ERROR: {}", parse_errors.len());
+    println!("other refusals: {}", other.len());
+
+    // The SSOT-parity numbers: latexmath (the stage commit pinned in
+    // UPSTREAM.json) converts 86 of the 128 sources and refuses 40 with a
+    // ParseError (the KaTeX-only vocabulary, macro definitions, the CD
+    // environment, \verb/\mathchoice/\not, and the deliberate error
+    // cases). A converted-count change means the SSOT moved; update the
+    // pin and this assertion together.
+    assert_eq!(converted.len(), 86, "converted count drifted from the SSOT");
+    assert_eq!(
+        converted.len() + parse_errors.len() + other.len(),
+        sources.len()
+    );
+    assert!(other.is_empty(), "non-ParseError outcomes: {other:?}");
 }

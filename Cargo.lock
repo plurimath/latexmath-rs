@@ -183,6 +183,7 @@ version = "0.1.0"
 dependencies = [
  "lutaml-rs",
  "parsanol",
+ "regex",
  "serde",
  "serde_json",
  "wasm-bindgen",
