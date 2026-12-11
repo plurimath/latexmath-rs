@@ -1,6 +1,6 @@
 {
   "stage": {
-    "commit": "8dc38b7b3cc5db58a2aa615c842500b8fe9e56b3",
+    "commit": "40fbf2758dc3e3d2a2ace52251cd4c457523b5ef",
     "artifacts": {
       "artifacts/latex.json": "sha256:c2d817b202afc0b2040f8a754b31189f8090b79aca754f7dfdbde5b51a9f75bf",
       "artifacts/latex.bindings.rs.json": "sha256:e013d1cb20e1b13da521e91c4fc42c982c9c45314ecf0bcbce1a87e37a1023dd",
