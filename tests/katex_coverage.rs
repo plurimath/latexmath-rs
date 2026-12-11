@@ -54,7 +54,10 @@ fn keeps_ssot_parity_on_the_katex_screenshotter_corpus() {
         "parse_errors": parse_errors,
         "other": other,
     });
-    std::fs::write("/tmp/katex-classification.json", report.to_string()).unwrap();
+    // std::env::temp_dir(): /tmp does not exist on every CI target.
+    let report_path = std::env::temp_dir().join("katex-classification.json");
+    std::fs::write(&report_path, report.to_string()).unwrap();
+    println!("report: {}", report_path.display());
 
     println!("converted: {}", converted.len());
     println!("PARSE_ERROR: {}", parse_errors.len());
