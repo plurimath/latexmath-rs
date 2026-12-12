@@ -58,7 +58,7 @@ pub(super) fn decode(input: &str) -> String {
 }
 /// \def\name{body} ... \name: the definition disappears and every use expands
 /// to the body; a command name ends at the next non-letter (preprocessor.rb).
-fn expand_def_macros(input: &str) -> String {
+pub(crate) fn expand_def_macros(input: &str) -> String {
     let mut text = input.to_string();
     loop {
         let mut search = 0;
@@ -161,7 +161,7 @@ fn replace_uses(text: &str, name: &str, body: &str) -> String {
 
 /// \verb<delim>...<delim> (and the starred \verb*) is verbatim text: it
 /// reads as a \text group, which the space stripping protects.
-fn verb_as_text(input: &str) -> String {
+pub(crate) fn verb_as_text(input: &str) -> String {
     let mut out = String::new();
     let mut pos = 0;
     while let Some(i) = input[pos..].find("\\verb") {

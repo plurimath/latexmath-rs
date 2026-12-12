@@ -95,6 +95,11 @@ impl Prepared {
     }
 }
 pub fn call(input: &str) -> Prepared {
+    // The def/verb steps of the strict preprocessor run here too: the Ruby
+    // SSOT applies them before every other step, so the legacy offsets refer
+    // to the expanded text the same way (preprocessor.rb step 0).
+    let expanded = crate::preprocess::expand_def_macros(input);
+    let input: &str = &crate::preprocess::verb_as_text(&expanded);
     let mut source_bytes: Vec<usize> = input.char_indices().map(|(i, _)| i).collect();
     source_bytes.push(input.len());
     let mut working = Working {
