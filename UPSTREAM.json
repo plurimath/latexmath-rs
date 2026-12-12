@@ -1,10 +1,10 @@
 {
   "stage": {
-    "commit": "40fbf2758dc3e3d2a2ace52251cd4c457523b5ef",
+    "commit": "6fe2f38ff6e92e4830edc8d2cfea56c702595cf4",
     "artifacts": {
-      "artifacts/latex.json": "sha256:c2d817b202afc0b2040f8a754b31189f8090b79aca754f7dfdbde5b51a9f75bf",
-      "artifacts/latex.bindings.rs.json": "sha256:e013d1cb20e1b13da521e91c4fc42c982c9c45314ecf0bcbce1a87e37a1023dd",
-      "grammars/latex.wrappers.json": "sha256:564979d9060d5cf4e8fb4d82dd32c19bae523db17a25511c1d9314f8b1c7244b"
+      "artifacts/latex.json": "sha256:b05a20b0ce7eb56b9630316585153abe6a912851a860db0f889f3d3093441465",
+      "artifacts/latex.bindings.rs.json": "sha256:1ac92c8a928e4c791f0b4d773287fbe4124c3a840beb5fbb9d24279d60604b71",
+      "grammars/latex.wrappers.json": "sha256:75f36b0e15b60e1a7f0e2fc4f550759fcdf8ee94a025de1a8d7d2984fb121a14"
     }
   },
   "transforms": {

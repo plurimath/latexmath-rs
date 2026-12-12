@@ -1,6 +1,6 @@
 // Acceptance for plurimath-rs#65: the KaTeX screenshotter corpus through
 // the shared PARG artifact. The Ruby SSOT (latexmath at the commit pinned
-// in UPSTREAM.json) parses 86 of the 128 sources; this test asserts the
+// in UPSTREAM.json) parses 123 of the 128 sources; this test asserts the
 // same parity here — the engine must not fall behind the SSOT, and no
 // source may crash the parser (a refusal is always a ParseError).
 //
@@ -64,12 +64,16 @@ fn keeps_ssot_parity_on_the_katex_screenshotter_corpus() {
     println!("other refusals: {}", other.len());
 
     // The SSOT-parity numbers: latexmath (the stage commit pinned in
-    // UPSTREAM.json) converts 86 of the 128 sources and refuses 40 with a
-    // ParseError (the KaTeX-only vocabulary, macro definitions, the CD
-    // environment, \verb/\mathchoice/\not, and the deliberate error
-    // cases). A converted-count change means the SSOT moved; update the
-    // pin and this assertion together.
-    assert_eq!(converted.len(), 86, "converted count drifted from the SSOT");
+    // UPSTREAM.json) converts 123 of the 128 sources and refuses 5 with a
+    // ParseError (a stray closing delimiter, the three bare ~ ties, and
+    // \mathreflectbox — a typo in KaTeX's own data). A converted-count
+    // change means the SSOT moved; update the pin and this assertion
+    // together.
+    assert_eq!(
+        converted.len(),
+        123,
+        "converted count drifted from the SSOT"
+    );
     assert_eq!(
         converted.len() + parse_errors.len() + other.len(),
         sources.len()
