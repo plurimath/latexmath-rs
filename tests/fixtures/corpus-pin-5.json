@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/plurimath/plurimath-testsuite",
+  "revision": "a795cb133a4e45f869fc4cae1180f09a6035d1a3",
+  "language": "latex",
+  "generation": 5,
+  "path": "stages/latex/generations/000005",
+  "snapshot_digest": "sha256:d4897a5d39da9569ed88ff651beb0c3aa46c504e8b3783a2f9ade0c4591a0fe3",
+  "provenance_sha256": "99d05420865880fe6c1486e93326948d0960466d019ca3a67857093d47a4188f",
+  "boundaries": {
+    "raw-tree": {
+      "rows": 140,
+      "ids_sha256": "ec1e9fe9601d804948be39a0854c785f12715e6fa2e2536a624df481340f55d1"
+    },
+    "typed-model": {
+      "rows": 248,
+      "ids_sha256": "41d4f592b7094e1cc870c32f70df2ccf1c3238ec0c635e20fbbda82ca3ffb8f6"
+    }
+  }
+}

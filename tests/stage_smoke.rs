@@ -16,11 +16,13 @@ fn normalize(v: &Value) -> Value {
         _ => v.clone(),
     }
 }
+mod common;
+
 #[test]
 fn pinned_stage_sample() {
     let parser = Parser::new().unwrap();
     let cases: Value = serde_json::from_str(include_str!("fixtures/raw-smoke.json")).unwrap();
-    for row in cases.as_array().unwrap() {
+    for row in common::active_rows(cases.as_array().unwrap()) {
         let input = row["input"]["str"].as_str().unwrap();
         let decimal = row["options"]["decimal"].as_str().unwrap_or(".");
         let result = parser.parse_with_decimal(input, decimal);

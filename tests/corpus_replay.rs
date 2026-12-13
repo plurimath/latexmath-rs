@@ -138,6 +138,8 @@ fn typed_failure(parser: &Parser, row: &Value) -> Option<String> {
     }
 }
 
+mod common;
+
 fn replay() {
     let path = std::env::var("LATEXMATH_CORPUS_CASES").expect("LATEXMATH_CORPUS_CASES");
     let text = std::fs::read_to_string(path).unwrap();
@@ -148,7 +150,7 @@ fn replay() {
     let parser = Parser::new().unwrap();
     let mut outcomes = Vec::new();
     let mut failures = 0usize;
-    for row in corpus["cases"].as_array().unwrap() {
+    for row in common::active_rows(corpus["cases"].as_array().unwrap()) {
         let started = std::time::Instant::now();
         let failure = match row["boundary"].as_str().unwrap() {
             "raw-tree" => raw_failure(&parser, row),
