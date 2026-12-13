@@ -1,10 +1,13 @@
+mod common;
+
 use latexmath::Parser;
 use serde_json::Value;
+
 #[test]
 fn frozen_raw_smoke_legacy_trees_and_offsets() {
     let parser = Parser::new().unwrap();
     let rows: Value = serde_json::from_str(include_str!("fixtures/raw-smoke.json")).unwrap();
-    for row in rows.as_array().unwrap() {
+    for row in common::active_rows(rows.as_array().unwrap()) {
         let input = row["input"]["str"].as_str().unwrap();
         let decimal = row["options"]["decimal"].as_str().unwrap_or(".");
         let result = parser.parse_legacy_with_decimal(input, decimal);

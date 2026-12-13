@@ -1,9 +1,9 @@
 {
   "language": "latex",
-  "generation": 3,
-  "source_corpus_commit": "0d50db714d75e3883a507fbc47022eb547fb027f",
-  "provenance_sha256": "93d9498a908f7b4f7f4d23abe3d7c74b36afba3e33e854278331bf07b9caeffb",
-  "snapshot_digest": "sha256:782cb6ee7c75ec1e38ed343301c2220ad14c283b96e5cf9eac2a4ff39b1aeceb",
+  "generation": 5,
+  "source_corpus_commit": "a795cb133a4e45f869fc4cae1180f09a6035d1a3",
+  "provenance_sha256": "99d05420865880fe6c1486e93326948d0960466d019ca3a67857093d47a4188f",
+  "snapshot_digest": "sha256:d4897a5d39da9569ed88ff651beb0c3aa46c504e8b3783a2f9ade0c4591a0fe3",
   "payloads": [
     {
       "path": "payloads/raw-accents.yaml",
@@ -74,6 +74,11 @@
       "path": "payloads/raw-quoted-text.yaml",
       "sha256": "7bf319d32c13f6bd8bbc34412412e6e10341d637c5b8a674ce14e687a6b36fe2",
       "bytes": 1907
+    },
+    {
+      "path": "payloads/raw-rejections-r2.yaml",
+      "sha256": "548c154a55f5ff275128f3cab5e5bf80ef6c685938e15eee644065637e7e12f6",
+      "bytes": 1130
     },
     {
       "path": "payloads/raw-rejections.yaml",
@@ -9729,6 +9734,91 @@
         }
       },
       "payload": "payloads/raw-quoted-text.yaml"
+    },
+    {
+      "id": "latex-tilde.raw-r2",
+      "input": {
+        "str": "a~b"
+      },
+      "options": {
+        "decimal": "."
+      },
+      "expected": {
+        "preprocessed": {
+          "str": "a~b"
+        },
+        "tree": {
+          "hash": [
+            [
+              {
+                "sym": "sequence"
+              },
+              {
+                "hash": [
+                  [
+                    {
+                      "sym": "symbols"
+                    },
+                    {
+                      "slice": "a",
+                      "byte_offset": 0,
+                      "char_offset": 0
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "sym": "expression"
+              },
+              {
+                "hash": [
+                  [
+                    {
+                      "sym": "sequence"
+                    },
+                    {
+                      "hash": [
+                        [
+                          {
+                            "sym": "symbols"
+                          },
+                          {
+                            "slice": "~",
+                            "byte_offset": 1,
+                            "char_offset": 1
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "sym": "expression"
+                    },
+                    {
+                      "hash": [
+                        [
+                          {
+                            "sym": "symbols"
+                          },
+                          {
+                            "slice": "b",
+                            "byte_offset": 2,
+                            "char_offset": 2
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      "payload": "payloads/raw-rejections-r2.yaml"
     },
     {
       "id": "latex-unclosed-brace.raw",
