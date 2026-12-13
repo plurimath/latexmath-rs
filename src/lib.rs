@@ -9,7 +9,13 @@ pub mod generated;
 #[cfg(feature = "ffi")]
 pub mod ffi;
 mod preprocess;
+#[cfg(feature = "python")]
+pub mod python;
 mod replay;
+#[cfg(feature = "ruby")]
+pub mod ruby;
+#[cfg(any(feature = "python", feature = "ruby"))]
+pub(crate) mod transport;
 #[cfg(feature = "models")]
 pub mod typed;
 use parsanol::parg::bindings_artifact::PargBindingsArtifact;
