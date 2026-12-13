@@ -10,7 +10,7 @@ include = ["src/**", "include/**", "tests/**", "examples/**", "artifacts/**", "R
 
 [dependencies]
 parsanol = "1.5.9"
-serde_json = { version = "=1.0.140", features = ["arbitrary_precision", "preserve_order"] }
+serde_json = { version = "1.0", features = ["arbitrary_precision", "preserve_order"] }
 
 [features]
 default = []
@@ -19,7 +19,7 @@ ffi = ["models"]
 wasm = ["models", "dep:wasm-bindgen"]
 
 [dependencies.serde]
-version = "=1.0.219"
+version = "1.0"
 features = ["derive"]
 optional = true
 
@@ -27,7 +27,7 @@ optional = true
 package = "lutaml-rs"
 version = "=0.1.0"
 git = "https://github.com/lutaml/lutaml-rs"
-rev = "1f826b7dd0ba1545479df8a4ba715d67e2985b32"
+rev = "164605ca45879c0f833d4a39c0a09b715e7fba5e"
 default-features = false
 features = ["runtime"]
 optional = true
@@ -42,7 +42,7 @@ codegen-units = 1
 
 [dev-dependencies]
 # The corpus replay test reads raw trees deeper than the default limit of 128.
-serde_json = { version = "=1.0.140", features = ["unbounded_depth"] }
+serde_json = { version = "1.0", features = ["unbounded_depth"] }
 regex = "1"
 
 # Match the wasm-bindgen version already locked by Parsanol.
