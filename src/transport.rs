@@ -5,7 +5,6 @@
 //! the message and the offsets the producer reports. The C ABI (`ffi`)
 //! keeps its own v1 reply unchanged.
 use serde_json::{json, Value};
-use std::panic::{catch_unwind, AssertUnwindSafe};
 
 pub const ABI_VERSION: u32 = 1;
 
@@ -15,8 +14,15 @@ pub const ABI_VERSION: u32 = 1;
 /// binding output. Error offsets address the caller input;
 /// `grammar_byte_offset` retains the preprocessed position.
 pub fn legacy_json(input: &str, decimal: &str) -> String {
-    let reply = catch_unwind(AssertUnwindSafe(|| {
-        match crate::Parser::new().and_then(|p| p.parse_legacy_with_decimal(input, decimal)) {
+    let input = input.to_owned();
+    let decimal = decimal.to_owned();
+    // The parse, the envelope build and the parsed tree's recursive Drop
+    // run on the engine's big-stack worker; only the reply String crosses
+    // back to the host thread.
+    crate::parse_on_big_stack(move || {
+        match crate::Parser::new()
+            .and_then(|p| p.parse_legacy_with_decimal_inline(&input, &decimal))
+        {
             Ok(parsed) => json!({
                 "abi_version": ABI_VERSION,
                 "ok": true,
@@ -28,9 +34,9 @@ pub fn legacy_json(input: &str, decimal: &str) -> String {
             }),
             Err(error) => error_envelope(&error),
         }
-    }))
-    .unwrap_or_else(|_| internal_error());
-    reply.to_string()
+        .to_string()
+    })
+    .unwrap_or_else(|_| internal_error().to_string())
 }
 
 /// The typed model as the declared portable JSON of the generated codec.
@@ -38,9 +44,10 @@ pub fn legacy_json(input: &str, decimal: &str) -> String {
 /// the preprocessed position).
 #[cfg(feature = "models")]
 pub fn model_json(input: &str, decimal: &str) -> String {
-    let reply = catch_unwind(AssertUnwindSafe(|| model_reply(input, decimal)))
-        .unwrap_or_else(|_| internal_error());
-    reply.to_string()
+    let input = input.to_owned();
+    let decimal = decimal.to_owned();
+    crate::parse_on_big_stack(move || model_reply(&input, &decimal).to_string())
+        .unwrap_or_else(|_| internal_error().to_string())
 }
 
 #[cfg(feature = "models")]
@@ -151,5 +158,32 @@ mod tests {
             "Upsilon"
         );
         assert_eq!(reply["model"]["expression"]["symbols"]["kind"], "symbol");
+    }
+
+    // A long flat chain walks the grammar recursively, one level per
+    // term: near the recursion limit the parse needs more machine stack
+    // than the host thread carries (a stack overflow inside a magnus/PyO3
+    // call aborts the host), and past it the engine refuses cleanly. The
+    // 256 MiB worker keeps both cases inside the transport's reply; the
+    // reply is asserted as text because its raw tree nests deeper than
+    // any host thread can drop a materialized Value on.
+    #[test]
+    fn a_long_flat_sum_parses_near_the_limit_and_refuses_cleanly_past_it() {
+        let near = std::iter::repeat_n("x", 200)
+            .collect::<Vec<_>>()
+            .join(" + ");
+        let binding = legacy_json(&near, ".");
+        assert!(
+            binding.contains(r#""ok":true"#),
+            "{}",
+            &binding[..80.min(binding.len())]
+        );
+
+        let past = std::iter::repeat_n("x", 5000)
+            .collect::<Vec<_>>()
+            .join(" + ");
+        let reply: Value = serde_json::from_str(&legacy_json(&past, ".")).unwrap();
+        assert_eq!(reply["ok"], false);
+        assert_eq!(reply["error"]["category"], "recursion_limit");
     }
 }

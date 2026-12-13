@@ -80,7 +80,7 @@ impl Parser {
             .map_err(ModelError::Codec);
         }
         let parsed = self
-            .parse_with_decimal(input, decimal)
+            .parse_with_decimal_inline(input, decimal)
             .map_err(ModelError::Parse)?;
         let catalog = serde_json::from_str(include_str!("../artifacts/catalog.json"))
             .expect("embedded stage catalog");
