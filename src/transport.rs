@@ -93,7 +93,7 @@ pub fn error_envelope(error: &crate::Error) -> Value {
         crate::Error::UnsupportedDecimal(_) => ("invalid_argument", None),
         _ => ("parse_error", error.byte_offset()),
     };
-    json!({"abi_version":ABI_VERSION,"ok":false,"error":{"category":category,"message":error.to_string(),"byte_offset":offset,"offset_source":"preprocessed_input"}})
+    json!({"abi_version":ABI_VERSION,"ok":false,"error":{"category":category,"message":error.to_string(),"byte_offset":offset,"grammar_byte_offset":error.grammar_byte_offset(),"offset_source":if error.byte_offset().is_some() && matches!(error, crate::Error::Legacy { .. }) { "caller_utf8_bytes" } else { "preprocessed_input" }}})
 }
 
 fn internal_error() -> Value {
@@ -119,6 +119,11 @@ mod tests {
         assert_eq!(reply["ok"], false);
         assert_eq!(reply["error"]["category"], "parse_error");
         assert!(reply["error"]["byte_offset"].is_u64());
+        assert_eq!(
+            reply["error"]["offset_source"], "caller_utf8_bytes",
+            "legacy refusals report caller coordinates"
+        );
+        assert!(reply["error"]["grammar_byte_offset"].is_u64());
     }
 
     #[test]
