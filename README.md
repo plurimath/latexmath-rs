@@ -29,6 +29,18 @@ Raw and typed verification are assessed separately.
 Use `cargo run --example parse -- 'x+1'` for the raw API and
 `cargo run --features models --example model -- 'x+1'` for typed models once built.
 
+Optional `ruby` and `python` features bind the engine directly to its host
+interpreters — magnus for the MRI extension tier (the latexmath gem's
+`ext/latexmath_native`) and PyO3 for the CPython extension (the
+latexmath-python package); `python-extension` additionally skips linking
+libpython, which the interpreter provides at load time. Both define the
+same four functions on `Latexmath::Native` / the extension module: the
+transport queries `abi_version` and `engine_version`, `parse_legacy_json`
+(the legacy raw-tree boundary: preprocessed text, canonical tree and the
+declared bindings) and `parse_model_json` (the portable typed model), each
+returning the shared transport's JSON envelope. The C ABI (`ffi`) and the
+host bindings never share a code path with each other, only the engine.
+
 Native refusal offsets use the Rust engine's farthest-error position and may differ
 from Ruby's deepest-error selection. Offsets refer to the preprocessed grammar
 input; caller-coordinate remapping is not inferred.

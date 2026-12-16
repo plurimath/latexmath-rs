@@ -478,5 +478,90 @@
         "byte_offset": 1
       }
     }
+  },
+  {
+    "payload": "raw-rejections-r2.yaml",
+    "id": "latex-tilde.raw-r2",
+    "input": {
+      "str": "a~b"
+    },
+    "options": {
+      "decimal": "."
+    },
+    "expected": {
+      "preprocessed": {
+        "str": "a~b"
+      },
+      "tree": {
+        "hash": [
+          [
+            {
+              "sym": "sequence"
+            },
+            {
+              "hash": [
+                [
+                  {
+                    "sym": "symbols"
+                  },
+                  {
+                    "slice": "a",
+                    "byte_offset": 0,
+                    "char_offset": 0
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "sym": "expression"
+            },
+            {
+              "hash": [
+                [
+                  {
+                    "sym": "sequence"
+                  },
+                  {
+                    "hash": [
+                      [
+                        {
+                          "sym": "symbols"
+                        },
+                        {
+                          "slice": "~",
+                          "byte_offset": 1,
+                          "char_offset": 1
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "sym": "expression"
+                  },
+                  {
+                    "hash": [
+                      [
+                        {
+                          "sym": "symbols"
+                        },
+                        {
+                          "slice": "b",
+                          "byte_offset": 2,
+                          "char_offset": 2
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    }
   }
 ]
