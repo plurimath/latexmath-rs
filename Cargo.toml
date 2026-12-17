@@ -44,7 +44,7 @@ optional = true
 package = "lutaml-rs"
 version = "=0.1.0"
 git = "https://github.com/lutaml/lutaml-rs"
-rev = "164605ca45879c0f833d4a39c0a09b715e7fba5e"
+rev = "c1e08b454c0fca6ea094cce5169d2cd735cd643b"
 default-features = false
 features = ["runtime"]
 optional = true
