@@ -32,7 +32,7 @@ Use `cargo run --example parse -- 'x+1'` for the raw API and
 Optional `ruby` and `python` features bind the engine directly to its host
 interpreters — magnus for the MRI extension tier (the latexmath gem's
 `ext/latexmath_native`) and PyO3 for the CPython extension (the
-latexmath-python package); `python-extension` additionally skips linking
+latexmath-py package); `python-extension` additionally skips linking
 libpython, which the interpreter provides at load time. Both define the
 same four functions on `Latexmath::Native` / the extension module: the
 transport queries `abi_version` and `engine_version`, `parse_legacy_json`
